@@ -13,7 +13,7 @@ INSERT INTO customers (customer_id) VALUES
 INSERT INTO dance_classes (class_id, class_name, description, duration_minutes, difficulty_level) VALUES
 (1, 'Zumba', 'High-energy, Latin-inspired dance workout that burns calories while having fun.', 45, 'All Levels'),
 (2, 'Hip Hop Cardio', 'Dance moves that boost cardio while learning choreography.', 45, 'Intermediate'),
-(3, 'Strength + Stretch', 'Blend of strength training and flexibility with rhythmic movements.', 50, 'All Levels'),
+(3, 'Strength + Stretch', 'Blend of strenggit branchth training and flexibility with rhythmic movements.', 50, 'All Levels'),
 (4, 'Barre', 'Graceful movements combined with ballet strength training.', 60, 'Beginner+');
 
 INSERT INTO class_slots (slot_id, class_id, instructor_id, class_date, start_time, end_time, capacity) VALUES
