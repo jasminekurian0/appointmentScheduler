@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>DanceFit Classes</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav>
+    <div class="logo">DanceFit</div>
+
+    <div>
+        <a href="/">Home</a>
+        <a href="/classes">Classes</a>
+        <a href="/book">Reserve</a>
+
+        <a th:if="${session.loggedInUser == null}" href="/login">Login</a>
+
+        <a th:if="${session.loggedInUser != null and session.loggedInUser.role == 'CUSTOMER'}"
+           href="/customer/dashboard">Bookings</a>
+
+        <a th:if="${session.loggedInUser != null and session.loggedInUser.role == 'INSTRUCTOR'}"
+           href="/admin/dashboard">Bookings</a>
+
+        <a th:if="${session.loggedInUser != null and session.loggedInUser.role == 'INSTRUCTOR'}"
+           href="/admin/slots">Manage Classes</a>
+
+        <a th:if="${session.loggedInUser != null}" href="/logout">Logout</a>
+    </div>
+</nav>
+
+<section class="page">
+    <h1>Available Class Slots</h1>
+
+    <div class="cards">
+        <div class="card" th:each="slot : ${slots}">
+            <h2 th:text="${slot.className}"></h2>
+            <p><strong>Date:</strong> <span th:text="${slot.classDate}"></span></p>
+            <p><strong>Time:</strong> <span th:text="${slot.startTime}"></span> - <span th:text="${slot.endTime}"></span></p>
+            <p><strong>Instructor:</strong> <span th:text="${slot.instructorName}"></span></p>
+            <p><strong>Spots Left:</strong> <span th:text="${slot.spotsRemaining}"></span></p>
+        </div>
+    </div>
+</section>
+</body>
+</html>

@@ -1,0 +1,117 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #7b2ff7, #f107a3);
+    color: white;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background-color: white;
+}
+
+nav a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+}
+
+.logo {
+    color: black;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.hero {
+    padding: 100px;
+}
+
+.hero h1 {
+    font-size: 70px;
+}
+
+.hero span {
+    color: #ffe0f7;
+}
+
+.page {
+    padding: 50px;
+}
+
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.card {
+    background: rgba(255,255,255,0.15);
+    padding: 25px;
+    border-radius: 15px;
+    width: 280px;
+    backdrop-filter: blur(10px);
+}
+
+.booking-container,
+.confirmation-box,
+.error-box {
+    background: rgba(255,255,255,0.15);
+    padding: 40px;
+    border-radius: 15px;
+    max-width: 600px;
+}
+
+select,
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 10px;
+    border: none;
+}
+
+button,
+.btn,
+.btn-outline {
+    background: white;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    padding: 15px 25px;
+    margin-top: 20px;
+    border-radius: 10px;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-top: 20px;
+}
+
+.form-group label {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 15px;
+    border-radius: 10px;
+    border: none;
+    font-size: 16px;
+}

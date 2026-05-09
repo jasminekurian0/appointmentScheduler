@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Login</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<nav>
+    <div class="logo">DanceFit</div>
+
+    <div>
+        <a href="/">Home</a>
+        <a href="/classes">Classes</a>
+        <a href="/book">Reserve</a>
+        <a href="/login">Login</a>
+        <a href="/register">Create Account</a>
+    </div>
+</nav>
+
+<section class="page">
+
+    <div class="booking-container">
+
+        <h1>Login</h1>
+
+        <p style="color: #ccffcc;" th:if="${successMessage}" th:text="${successMessage}"></p>
+
+        <form action="/login" method="post">
+
+            <label>Email</label>
+            <input type="email" name="email" required>
+
+            <label>Password</label>
+            <input type="password" name="password" required>
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <p style="color: #ffcccc;" th:if="${errorMessage}" th:text="${errorMessage}"></p>
+
+        <p>
+            New to DanceFit?
+            <a href="/register" style="color: white; font-weight: bold;">Create an account</a>
+        </p>
+
+    </div>
+
+</section>
+
+</body>
+</html>

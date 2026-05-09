@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Instructor Bookings</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<nav>
+    <div class="logo">DanceFit</div>
+
+    <div>
+        <a href="/">Home</a>
+        <a href="/classes">Classes</a>
+        <a href="/book">Reserve</a>
+        <a href="/admin/dashboard">Bookings</a>
+        <a href="/admin/slots">Manage Classes</a>
+        <a href="/logout">Logout</a>
+    </div>
+</nav>
+
+<section class="page">
+    <h1>Instructor Bookings</h1>
+
+    <h2>All Bookings</h2>
+
+    <div class="cards">
+        <div class="card" th:each="appointment : ${appointments}">
+            <h3 th:text="${appointment.className}"></h3>
+
+            <p><strong>Customer:</strong> <span th:text="${appointment.customerName}"></span></p>
+            <p><strong>Date:</strong> <span th:text="${appointment.classDate}"></span></p>
+            <p><strong>Time:</strong> <span th:text="${appointment.startTime}"></span> - <span th:text="${appointment.endTime}"></span></p>
+            <p><strong>Status:</strong> <span th:text="${appointment.status}"></span></p>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>

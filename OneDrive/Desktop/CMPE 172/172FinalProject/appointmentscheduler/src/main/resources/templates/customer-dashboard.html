@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Customer Bookings</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<nav>
+    <div class="logo">DanceFit</div>
+
+    <div>
+        <a href="/">Home</a>
+        <a href="/classes">Classes</a>
+        <a href="/book">Reserve</a>
+        <a href="/customer/dashboard">Bookings</a>
+        <a href="/logout">Logout</a>
+    </div>
+</nav>
+
+<section class="page">
+
+    <h1>
+        Welcome,
+        <span th:text="${user.name}"></span>
+    </h1>
+
+    <h2>Your Bookings</h2>
+
+    <div class="cards">
+
+        <div class="card" th:each="appointment : ${appointments}">
+
+            <h3 th:text="${appointment.className}"></h3>
+
+            <p><strong>Date:</strong> <span th:text="${appointment.classDate}"></span></p>
+
+            <p>
+                <strong>Time:</strong>
+                <span th:text="${appointment.startTime}"></span>
+                -
+                <span th:text="${appointment.endTime}"></span>
+            </p>
+
+            <p><strong>Instructor:</strong> <span th:text="${appointment.instructorName}"></span></p>
+
+            <p><strong>Status:</strong> <span th:text="${appointment.status}"></span></p>
+
+            <form action="/cancel" method="post" th:if="${appointment.status == 'BOOKED'}">
+                <input type="hidden" name="appointmentId" th:value="${appointment.appointmentId}">
+                <button type="submit">Cancel Booking</button>
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+</body>
+</html>

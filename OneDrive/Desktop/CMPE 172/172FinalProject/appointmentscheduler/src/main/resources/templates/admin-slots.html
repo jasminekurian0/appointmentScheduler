@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Manage Classes</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<nav>
+    <div class="logo">DanceFit</div>
+
+    <div>
+        <a href="/">Home</a>
+        <a href="/classes">Classes</a>
+        <a href="/book">Reserve</a>
+        <a href="/admin/dashboard">Bookings</a>
+        <a href="/admin/slots">Manage Classes</a>
+        <a href="/logout">Logout</a>
+    </div>
+</nav>
+
+<section class="page">
+
+    <h1>Manage Class Availability</h1>
+
+    <div class="booking-container">
+
+        <h2>Add New Class Slot</h2>
+
+        <form action="/admin/slots/add" method="post">
+
+            <label>Dance Class</label>
+
+            <select name="classId" required>
+                <option
+                        th:each="danceClass : ${danceClasses}"
+                        th:value="${danceClass.classId}"
+                        th:text="${danceClass.className}">
+                </option>
+            </select>
+
+            <div style="margin-top: 25px;">
+                <label>Date</label><br>
+                <input type="date" name="classDate" required>
+            </div>
+
+            <div style="margin-top: 25px;">
+                <label>Start Time</label><br>
+                <input type="time" name="startTime" required>
+            </div>
+
+            <div style="margin-top: 25px;">
+                <label>End Time</label><br>
+                <input type="time" name="endTime" required>
+            </div>
+
+            <div style="margin-top: 25px;">
+                <label>Capacity</label><br>
+                <input type="number" name="capacity" min="1" required>
+            </div>
+
+            <button type="submit" style="margin-top: 30px;">
+                Add Class Slot
+            </button>
+
+        </form>
+
+    </div>
+
+    <h2 style="margin-top: 50px;">Current Class Slots</h2>
+
+    <div class="cards">
+
+        <div class="card" th:each="slot : ${slots}">
+
+            <h3 th:text="${slot.className}"></h3>
+
+            <p><strong>Date:</strong> <span th:text="${slot.classDate}"></span></p>
+
+            <p>
+                <strong>Time:</strong>
+                <span th:text="${slot.startTime}"></span>
+                -
+                <span th:text="${slot.endTime}"></span>
+            </p>
+
+            <p><strong>Instructor:</strong> <span th:text="${slot.instructorName}"></span></p>
+
+            <p><strong>Capacity:</strong> <span th:text="${slot.capacity}"></span></p>
+
+            <p><strong>Spots Remaining:</strong> <span th:text="${slot.spotsRemaining}"></span></p>
+
+            <form action="/admin/slots/cancel" method="post">
+                <input type="hidden" name="slotId" th:value="${slot.slotId}">
+                <button type="submit">Cancel Class</button>
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+</body>
+</html>
